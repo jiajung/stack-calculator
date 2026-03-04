@@ -17,10 +17,20 @@ export function createCalculator() {
   return {
     add(n) {
       // TODO: 請實作
+      value += n;
+      undoStack.push({
+        type : '+',
+        value : n
+      })
     },
 
     subtract(n) {
       // TODO: 請實作
+      value -= n;
+      undoStack.push({
+        type : '-',
+        value : n
+      })
     },
 
     getValue() {
@@ -29,6 +39,15 @@ export function createCalculator() {
 
     undo() {
       // TODO: 請實作
+      if (undoStack.length == 0){
+        return ;
+      }
+      let op = undoStack.pop();
+      if(op.type == '+'){
+        value -= op.value;
+      }else if(op.type == '-'){
+        value += op.value;
+      }
     },
 
     getUndoCount() {
